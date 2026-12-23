@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           COMMAND_ID=$(aws ssm send-command \
-            --instance-ids "i-0b2f0d8ef67286d4c" \
+            --instance-ids "i-0646ab98ff64bc500" \
             --document-name "AWS-RunPowerShellScript" \
             --parameters '{"commands":["New-Item -ItemType Directory -Force -Path C:\\Apps\\MyNextPlan","Set-Content -Path C:\\Apps\\MyNextPlan\\deployment.txt -Value \"Deployed successfully using GitHub Actions and AWS SSM\""]}' \
             --query "Command.CommandId" \
