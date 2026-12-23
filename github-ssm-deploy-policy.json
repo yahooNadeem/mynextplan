@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SendCommandToApprovedInstance",
+      "Effect": "Allow",
+      "Action": "ssm:SendCommand",
+      "Resource": [
+        "arn:aws:ec2:eu-west-1:381491879162:instance/i-0646ab98ff64bc500",
+        "arn:aws:ssm:eu-west-1::document/AWS-RunPowerShellScript"
+      ]
+    },
+    {
+      "Sid": "ReadCommandExecutionResults",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetCommandInvocation",
+        "ssm:ListCommandInvocations"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
