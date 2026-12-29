@@ -18,6 +18,14 @@ resource "aws_security_group" "ec2_sg" {
   description = "Security group for private EC2"
   vpc_id      = "vpc-05466af4746d60d1e"
 
+  ingress {
+    description = "Allow RDP from Bastion"
+    from_port   = 3389
+    to_port     = 3389
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.10/32"]
+  }
+
   egress {
     from_port   = 0
     to_port     = 0
