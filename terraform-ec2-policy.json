@@ -5,17 +5,7 @@
       "Sid": "DescribeEC2Resources",
       "Effect": "Allow",
       "Action": [
-        "ec2:DescribeInstances",
-        "ec2:DescribeInstanceAttribute",
-        "ec2:DescribeImages",
-        "ec2:DescribeInstanceTypes",
-        "ec2:DescribeVpcs",
-        "ec2:DescribeSubnets",
-        "ec2:DescribeSecurityGroups",
-        "ec2:DescribeRouteTables",
-        "ec2:DescribeAvailabilityZones",
-        "ec2:DescribeNetworkInterfaces",
-        "ec2:DescribeTags"
+        "ec2:Describe*"
       ],
       "Resource": "*"
     },
@@ -42,8 +32,7 @@
         "ec2:AuthorizeSecurityGroupIngress",
         "ec2:AuthorizeSecurityGroupEgress",
         "ec2:RevokeSecurityGroupIngress",
-        "ec2:RevokeSecurityGroupEgress",
-        "ec2:DescribeSecurityGroupRules"
+        "ec2:RevokeSecurityGroupEgress"
       ],
       "Resource": "*"
     },
@@ -59,7 +48,7 @@
       }
     },
     {
-      "Sid": "ReadInstanceProfile",
+      "Sid": "ReadExistingEC2IAMResources",
       "Effect": "Allow",
       "Action": [
         "iam:GetInstanceProfile",
